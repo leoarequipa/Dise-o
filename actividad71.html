@@ -1,0 +1,52 @@
+<!-- animación donde un objeto sigue el movimiento del mouse -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguidor de Mouse</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: #222;
+            /* Opcional: Oculta el cursor original para un mejor efecto */
+            cursor: none;
+        }
+
+        #follower {
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background-color: deepskyblue;
+            border-radius: 50%; /* Para que sea un círculo */
+            
+            /* Centra el círculo en el cursor, no su esquina superior izquierda */
+            transform: translate(-50%, -50%);
+            
+            /* La transición hace que el movimiento sea suave */
+            transition: transform 0.1s ease-out;
+            
+            /* Evita que el seguidor interfiera con otros elementos (como links) */
+            pointer-events: none;
+            
+            /* Asegura que esté por encima de todo */
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body>
+
+<div id="follower"></div>
+
+<script>
+    const follower = document.getElementById('follower');
+
+    // Escucha el evento 'mousemove' en todo el documento
+    document.addEventListener('mousemove', (event) => {
+        // Actualiza la posición del seguidor usando las coordenadas del mouse
+        follower.style.transform = `translate(${event.clientX}px, ${event.clientY}px)`;
+    });
+</script>
+
+</body>
+</html>

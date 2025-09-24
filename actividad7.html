@@ -1,0 +1,57 @@
+<!-- animación donde un cuadro cambia de color al hacer clic -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cambio de Color al Clic</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+            font-family: sans-serif;
+        }
+
+        #colorBox {
+            width: 150px;
+            height: 150px;
+            background-color: #3498db; /* Color inicial */
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease-in-out; /* Transición suave para el cambio de color */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.2em;
+            text-align: center;
+            user-select: none; /* Evita la selección de texto */
+        }
+
+        #colorBox:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="colorBox">Haz clic en mí</div>
+
+    <script>
+        const colorBox = document.getElementById('colorBox');
+        const colors = ['#e74c3c', '#2ecc71', '#f1c40f', '#9b59b6', '#1abc9c', '#e67e22'];
+        let currentColorIndex = 0;
+
+        colorBox.addEventListener('click', () => {
+            // Cambia al siguiente color en el array
+            currentColorIndex = (currentColorIndex + 1) % colors.length;
+            colorBox.style.backgroundColor = colors[currentColorIndex];
+        });
+    </script>
+
+</body>
+</html>
